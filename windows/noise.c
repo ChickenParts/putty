@@ -71,6 +71,11 @@ void noise_get_heavy(void (*func) (void *, int))
         func(buf, sizeof(buf));
         smemclr(buf, sizeof(buf));
     }
+#ifdef CHICAGO_PLINK
+    else {
+        modalfatalbox("Chicago CryptoAPI could not provide secure random bytes");
+    }
+#endif
 
     read_random_seed(func);
 }

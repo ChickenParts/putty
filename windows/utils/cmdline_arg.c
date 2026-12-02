@@ -71,7 +71,7 @@ static CmdlineArg *cmdline_arg_from_wide_argv_word(
 {
     CmdlineArgWin *arg = cmdline_arg_new_in_list(list);
     arg->wide = dupwcs(word);
-    arg->utf8 = dup_wc_to_mb(CP_UTF8, word, "");
+    arg->utf8 = encode_wide_string_as_utf8(word);
     arg->acp = dup_wc_to_mb(CP_ACP, word, "");
     return &arg->argp;
 }
